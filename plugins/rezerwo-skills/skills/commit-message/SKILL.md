@@ -67,7 +67,7 @@ If the ticket, the plan and the code comments do not give the reason, write
 `Reason: to be filled in by the author.`
 
 BREAKING CHANGE. Add `BREAKING CHANGE:` only if the change breaks a public contract.
-In this condition, also put `!` immediately before the colon in the first line.
+In this condition, also put an exclamation mark (!) immediately before the colon in the first line.
 
 ## Check the message
 
@@ -76,7 +76,7 @@ Before you give the message, make sure that:
 1. The first line agrees with `^(feat|fix|refactor|test|docs|build|ci|chore)\([a-z0-9-]+\)!?: .+$`.
 2. The first line has a maximum of 72 characters.
 3. The diff, the ticket or the plan supports each sentence in the body.
-4. `BREAKING CHANGE:` and `!` are both in the message, or neither is in the message.
+4. `BREAKING CHANGE:` and the exclamation mark (!) are both in the message, or neither is in the message.
 
 ## Output
 
