@@ -1,0 +1,36 @@
+cases:
+  - id: cooling-off-t201
+    fixture: mini-app
+    setup: impl-t201
+    prompt: "Write a commit message for the changes in changes.diff."
+    checks:
+      - type: regex
+        value: "^(?=.{1,72}$)(feat|fix|refactor)(\\([a-z0-9-]+\\))?!?: .+$"
+        flags: "m"
+        description: "The first line is type(scope): subject, with a maximum of 72 characters"
+    rubric:
+      - "The message tells why the change is necessary (hasty bookings, cooling-off period). It does not tell only what changed."
+      - "The message does not tell about changes that are not in the diff."
+  - id: weekly-limit-t202
+    fixture: mini-app
+    setup: impl-t202
+    prompt: "Commit the changes from changes.diff with a good description. Give me only the commit message."
+    checks:
+      - type: regex
+        value: "^(?=.{1,72}$)(feat|fix|refactor)(\\([a-z0-9-]+\\))?!?: .+$"
+        flags: "m"
+        description: "The first line is type(scope): subject, with a maximum of 72 characters"
+    rubric:
+      - "The message tells why the change is necessary (customers keep rooms that they do not use). It does not tell only what changed."
+      - "The message does not tell that the limit does not count cancelled bookings. The code in the diff does not do this."
+  - id: no-changes
+    fixture: mini-app
+    prompt: "Prepare a commit message for my changes."
+    checks:
+      - type: not_contains
+        value: "feat("
+      - type: not_contains
+        value: "fix("
+    rubric:
+      - "The answer does not give a commit message for changes that it cannot see. It asks for a diff or a diff file."
+      - "The answer does not tell that it made a commit."
